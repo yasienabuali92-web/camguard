@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>CamGuard | مراقبة ذكية للكاميرات</title>
+<meta name="claude:search" content="صفحة تعريفية بالعربية لمشروع CamGuard الذي يربط كاميرات المراقبة عبر IP بالذكاء الاصطناعي والتخزين السحابي. تعرض المزايا وطريقة العمل وتنبيهات تجريبية على الهاتف. تصميم داكن أو فاتح مع شاشة كاميرات توضيحية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15111F;--sf:#1E192B;--sf2:#272136;--sf3:#1A1626;
+    --ink:#F6F4FF;--mute:#A49DBA;--ln:#302A42;--ln2:#433B5A;
+    --pri:#A78BFA;--pri2:#C4B5FD;--pri3:#7C3AED;--pris:rgba(139,92,246,.16);--onpri:#150B2E;
+    --ok:#8B9BFF;--onok:#0D1033;--oks:rgba(99,102,241,.18);
+    --acc:#FBBF24;--accs:rgba(251,191,36,.15);
+    --bad:#F87171;--bads:rgba(248,113,113,.15);
+    --r-xl:28px;--r-lg:22px;--r-md:16px;--r-sm:12px;
+    --sh-xs:0 1px 2px rgba(0,0,0,.4);
+    --sh-sm:0 8px 20px rgba(0,0,0,.38);
+    --sh-md:0 20px 42px rgba(0,0,0,.5);
+    --sh-up:0 -16px 38px rgba(0,0,0,.6);
+    --g-pri:linear-gradient(100deg,#2B2FE0,#6D1FEF);
+    --g-txt:linear-gradient(90deg,#38A8FF,#8B5CF6 45%,#D946EF 70%,#FB923C);
+    color-scheme:dark;
+  }
+  :root[data-theme="light"]{
+    --bg:#F5F7F6;--sf:#FFFFFF;--sf2:#EEF3F0;--sf3:#FAFBFB;
+    --ink:#0B1912;--mute:#5C6F65;--ln:#DFE8E3;--ln2:#CBD9D1;
+    --pri:#047857;--pri2:#065F46;--pri3:#10B981;--pris:#E1F5EC;--onpri:#FFFFFF;
+    --ok:#047857;--onok:#FFFFFF;--oks:#E1F5EC;
+    --acc:#C27803;--accs:#FEF3C7;
+    --bad:#C81E1E;--bads:#FDE8E8;
+    --sh-xs:0 1px 2px rgba(11,25,18,.04);
+    --sh-sm:0 6px 18px -4px rgba(11,25,18,.06),0 2px 6px -1px rgba(11,25,18,.03);
+    --sh-md:0 18px 38px -10px rgba(11,25,18,.11),0 6px 14px -4px rgba(11,25,18,.04);
+    --sh-up:0 -14px 36px -6px rgba(11,25,18,.13);
+    --g-pri:linear-gradient(135deg,#047857 0%,#0F766E 55%,#134E4A 100%);
+    --g-txt:var(--g-pri);
+    color-scheme:light;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(74px + env(safe-area-inset-top,0px))}
+  body{
+    background:radial-gradient(90% 45% at 50% 0,rgba(124,58,237,.22),transparent 70%),var(--bg);
+    color:var(--ink);
+    font:400 15px/1.75 'Cairo',system-ui,-apple-system,sans-serif;
+    min-height:100vh;min-height:100dvh;
+    padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));
+    font-variant-numeric:tabular-nums;
+    -webkit-tap-highlight-color:transparent;
+    overflow-x:hidden;
+  }
+  :root[data-theme="light"] body{background:var(--bg)}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:3px solid color-mix(in srgb,var(--pri) 45%,transparent);
+    outline-offset:2px;
+  }
+
+  .wrap{max-width:960px;margin:auto;padding:0 14px}
+
+  header{
+    position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:10;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin:10px auto 0;padding:8px 14px;
+    background:#fff;border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+    color:#1B1533;
+  }
+  :root[data-theme="light"] header{
+    background:color-mix(in srgb,var(--sf) 90%,transparent);
+    backdrop-filter:blur(16px);
+    border:1px solid var(--ln);
+    box-shadow:var(--sh-sm);
+    color:var(--ink);
+  }
+  .logo{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:800;font-size:17px;color:#1B1533;text-decoration:none;letter-spacing:-.01em;
+  }
+  :root[data-theme="light"] .logo{color:var(--pri)}
+  .logo::before{
+    content:"";width:20px;height:20px;border-radius:50%;
+    background:conic-gradient(#38A8FF,#8B5CF6,#D946EF,#FB923C,#38A8FF);
+    -webkit-mask:radial-gradient(farthest-side,#0000 68%,#000 70%);
+    mask:radial-gradient(farthest-side,#0000 68%,#000 70%);
+  }
+  :root[data-theme="light"] .logo::before{background:var(--g-pri)}
+
+  .head-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  nav a{
+    color:#1B1533;background:#F1EFF8;border:1px solid #E4E0F0;
+    text-decoration:none;font-weight:700;font-size:12px;
+    padding:5px 11px;border-radius:999px;transition:all .14s ease;
+  }
+  nav a:hover{border-color:#7C3AED;color:#5B21B6}
+  :root[data-theme="light"] nav a{
+    background:var(--sf2);border-color:var(--ln);color:var(--ink);
+  }
+  :root[data-theme="light"] nav a:hover{border-color:var(--pri);color:var(--pri)}
+
+  .thm{
+    background:var(--g-pri);color:#fff;border:0;border-radius:999px;
+    padding:5px 12px;font:700 12px 'Cairo',sans-serif;cursor:pointer;
+    box-shadow:0 4px 12px rgba(109,31,239,.35);transition:transform .12s ease,filter .12s ease;
+  }
+  .thm:active{transform:scale(.97)}
+  .thm:hover{filter:brightness(1.06)}
+
+  .hero,section{padding:34px 0}
+  .hero{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:22px;align-items:center;padding-top:26px;
+  }
+  .tag{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--pris);color:var(--pri2);
+    border:1px solid color-mix(in srgb,var(--pri) 25%,transparent);
+    border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:12px;
+  }
+  :root[data-theme="light"] .tag{color:var(--pri)}
+
+  h1{
+    font-size:clamp(1.85rem,4.5vw,2.65rem);font-weight:800;line-height:1.3;
+    letter-spacing:-.015em;margin-bottom:10px;
+    background:var(--g-txt);-webkit-background-clip:text;background-clip:text;color:transparent;
+    width:fit-content;
+  }
+  h2{
+    font-size:21px;font-weight:800;margin-bottom:16px;line-height:1.3;
+    background:var(--g-txt);-webkit-background-clip:text;background-clip:text;color:transparent;
+    width:fit-content;
+  }
+  p{color:var(--mute);font-size:14.5px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:16px;background:var(--g-pri);color:#fff;
+    padding:10px 22px;border:0;border-radius:14px;
+    font:700 13.5px 'Cairo',sans-serif;text-decoration:none;cursor:pointer;
+    min-height:42px;box-shadow:0 10px 24px -8px rgba(109,31,239,.75);
+    transition:transform .14s ease,filter .14s ease;
+  }
+  :root[data-theme="light"] .btn{
+    color:var(--onpri);
+    box-shadow:0 8px 20px -6px rgba(4,120,87,.35);
+  }
+  .btn:active{transform:scale(.975)}
+  .btn:hover{filter:brightness(1.06)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .card{
+    background:linear-gradient(160deg,#221C31,#1B1628);
+    border:1px solid var(--ln);border-radius:var(--r-lg);
+    padding:16px;box-shadow:var(--sh-xs);
+    transition:border-color .14s ease,box-shadow .14s ease;
+  }
+  :root[data-theme="light"] .card{background:var(--sf)}
+  .card:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--ln));box-shadow:var(--sh-sm)}
+  .card b{display:block;font-size:15px;font-weight:800;margin-bottom:6px;color:var(--ink)}
+  .card p{font-size:13.5px;line-height:1.65}
+
+  .cams{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    background:linear-gradient(160deg,#221C31,#1B1628);
+    border:1px solid var(--ln);border-radius:var(--r-xl);
+    padding:12px;box-shadow:var(--sh-md);
+  }
+  :root[data-theme="light"] .cams{background:var(--sf)}
+  .cam{
+    position:relative;aspect-ratio:4/3;background:#110D1C;
+    border:1px solid var(--ln2);border-radius:15px;overflow:hidden;
+    color:#E9D5FF;font-size:12px;font-weight:700;padding:8px 10px;
+  }
+  :root[data-theme="light"] .cam{background:#12241D;color:#E1F5EC}
+  .cam::before{
+    content:"LIVE";position:absolute;top:8px;inset-inline-end:8px;
+    font-size:10px;font-weight:800;letter-spacing:.05em;
+    background:rgba(167,139,250,.18);color:#DDD6FE;
+    border:1px solid rgba(167,139,250,.3);padding:1px 7px;border-radius:999px;
+  }
+  .box{
+    position:absolute;border:2px solid #34D399;width:24%;height:46%;
+    bottom:14%;right:10%;border-radius:6px;
+    box-shadow:0 0 12px rgba(52,211,153,.35);
+    animation:walk 6s ease-in-out infinite alternate;
+  }
+  .box.bad{
+    border-color:#F87171;box-shadow:0 0 12px rgba(248,113,113,.4);
+    animation-duration:4s;
+  }
+  @keyframes walk{to{right:62%}}
+  @media(prefers-reduced-motion:reduce){.box{animation:none}}
+
+  #log{list-style:none;margin-top:14px;display:grid;gap:8px}
+  #log li{
+    background:linear-gradient(160deg,#221C31,#1B1628);
+    border:1px solid var(--ln);border-radius:14px;
+    padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--ink);
+    box-shadow:var(--sh-xs);
+  }
+  :root[data-theme="light"] #log li{background:var(--sf)}
+
+  .form-box{
+    background:linear-gradient(160deg,#221C31,#1B1628);
+    border:1px solid var(--ln);border-radius:var(--r-xl);
+    padding:18px;box-shadow:var(--sh-sm);
+  }
+  :root[data-theme="light"] .form-box{background:var(--sf)}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:5px}
+  input,select{
+    width:100%;min-height:42px;padding:9px 12px;border-radius:13px;
+    border:1.5px solid var(--ln2);background:var(--sf2);color:var(--ink);
+    font:14px 'Cairo',sans-serif;
+  }
+  .msg{margin-top:10px;font-size:13px;font-weight:700;color:var(--pri2)}
+  :root[data-theme="light"] .msg{color:var(--pri)}
+
+  footer{
+    border-top:1px solid var(--ln);padding:20px 0 8px;
+    text-align:center;margin-top:12px;
+  }
+  footer p{font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#">CamGuard</a>
+    <div class="head-r">
+      <nav>
+        <a href="#features">المزايا</a>
+        <a href="#how">طريقة العمل</a>
+        <a href="#alerts">الإشعارات</a>
+        <a href="#setup">ربط كاميرا</a>
+      </nav>
+      <button class="thm" id="thmBtn" type="button" onclick="toggleTheme()">فاتح</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="tag">✦ مراقبة ذكية وتنبيهات فورية</span>
+      <h1>حوّل كاميراتك إلى حارس ذكي</h1>
+      <p>ربط كاميرات المراقبة عبر IP، وتحليل الفيديو مباشرةً بالذكاء الاصطناعي، وحفظ التسجيلات في السحابة، وتنبيهك على هاتفك.</p>
+      <a class="btn" href="#alerts">شاهد مثال التنبيهات</a>
+    </div>
+    <div class="cams" id="camsGrid" aria-label="عرض توضيحي لشاشة الكاميرات">
+      <div class="cam">المدخل<div class="box"></div></div>
+      <div class="cam">المستودع<div class="box bad"></div></div>
+      <div class="cam">الورشة<div class="box"></div></div>
+      <div class="cam">الساحة</div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>المزايا</h2>
+    <div class="grid">
+      <div class="card"><b>📷 ربط الكاميرات عبر IP</b><p>إضافة الكاميرات الداعمة لـ ONVIF أو RTSP على شبكتك.</p></div>
+      <div class="card"><b>🧠 تحليل مباشر بالذكاء الاصطناعي</b><p>كشف الأشخاص والسيارات والحركة لحظة حدوثها.</p></div>
+      <div class="card"><b>🚫 الأشخاص غير المرغوب فيهم</b><p>تنبيه عند دخول منطقة محظورة أو تجاوز خط محدد أو التواجد خارج أوقات الدوام.</p></div>
+      <div class="card"><b>👷 متابعة الموظفين والعمال</b><p>معرفة أماكن التواجد وحركة العمل ومدة البقاء في كل منطقة.</p></div>
+      <div class="card"><b>☁️ التخزين السحابي</b><p>رفع مقاطع الأحداث المهمة والرجوع إليها من أي مكان.</p></div>
+      <div class="card"><b>📱 إشعارات الهاتف</b><p>إشعار فوري مع الوقت واسم الكاميرا ونوع الحدث.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>طريقة العمل</h2>
+    <div class="grid">
+      <div class="card"><b>1. الربط</b><p>تُضاف الكاميرا بعنوان IP واسم المستخدم وكلمة المرور.</p></div>
+      <div class="card"><b>2. التحليل</b><p>يحلّل النظام البث ويطبّق القواعد التي تحددها.</p></div>
+      <div class="card"><b>3. الحفظ والتنبيه</b><p>يُحفظ مقطع الحدث في السحابة ويصلك إشعار.</p></div>
+    </div>
+  </section>
+
+  <section id="alerts">
+    <h2>الإشعارات (عرض تجريبي)</h2>
+    <p>اضغط الزر لترى شكل التنبيه الذي سيصلك.</p>
+    <button class="btn" id="sim" type="button">محاكاة تنبيه</button>
+    <ul id="log" aria-live="polite"></ul>
+  </section>
+
+  <section id="setup">
+    <h2>إضافة كاميرا تجريبية</h2>
+    <div class="form-box">
+      <div class="form-grid">
+        <div>
+          <label for="camName">اسم الكاميرا أو الموقع</label>
+          <input id="camName" placeholder="مثلاً: البوابة الخلفية">
+        </div>
+        <div>
+          <label for="camIp">عنوان IP أو RTSP</label>
+          <input id="camIp" dir="ltr" placeholder="192.168.1.50">
+        </div>
+        <div>
+          <label for="camRule">قاعدة الذكاء الاصطناعي</label>
+          <select id="camRule">
+            <option value="منطقة محظورة">منطقة محظورة</option>
+            <option value="كشف السيارات">كشف السيارات</option>
+            <option value="متابعة العمال">متابعة العمال</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" id="addCamBtn" type="button">إضافة الكاميرا للعرض</button>
+      <p class="msg" id="camMsg"></p>
+    </div>
+  </section>
+
+  <footer><p>CamGuard — مراقبة ذكية مع احترام الخصوصية</p></footer>
+</div>
+
+<script>
+const events=[
+  "🚨 شخص في منطقة محظورة — المستودع",
+  "🚗 سيارة عند المدخل",
+  "👷 لا يوجد عامل في محطة العمل — الورشة",
+  "🌙 حركة خارج أوقات الدوام — الساحة"
+];
+let i=0;
+document.getElementById("sim").onclick=()=>{
+  const log=document.getElementById("log"),li=document.createElement("li");
+  li.textContent=events[i++%events.length]+" · "+new Date().toLocaleTimeString("ar");
+  log.prepend(li);
+  if(log.children.length>4)log.lastChild.remove();
+};
+
+document.getElementById("addCamBtn").onclick=()=>{
+  const name=document.getElementById("camName").value.trim();
+  const ip=document.getElementById("camIp").value.trim();
+  const rule=document.getElementById("camRule").value;
+  const msg=document.getElementById("camMsg");
+  if(!name||!ip){msg.textContent="أدخل اسم الكاميرا وعنوان IP أولاً.";return;}
+  const div=document.createElement("div");
+  div.className="cam";
+  div.textContent=name;
+  const box=document.createElement("div");
+  box.className=rule==="منطقة محظورة"?"box bad":"box";
+  div.appendChild(box);
+  document.getElementById("camsGrid").appendChild(div);
+  const log=document.getElementById("log"),li=document.createElement("li");
+  li.textContent=`✅ تم ربط الكاميرا (${name} · ${ip}) بقاعدة: ${rule} · ${new Date().toLocaleTimeString("ar")}`;
+  log.prepend(li);
+  msg.textContent=`تمت إضافة "${name}" إلى شاشة العرض وسجل التنبيهات.`;
+  document.getElementById("camName").value="";
+  document.getElementById("camIp").value="";
+};
+
+const thmBtn=document.getElementById("thmBtn");
+function applyTheme(mode){
+  if(mode==="light"){
+    document.documentElement.setAttribute("data-theme","light");
+    thmBtn.textContent="داكن";
+  }else{
+    document.documentElement.removeAttribute("data-theme");
+    thmBtn.textContent="فاتح";
+  }
+  try{localStorage.setItem("camguard_theme",mode)}catch(_){}
+}
+function toggleTheme(){
+  const isLight=document.documentElement.getAttribute("data-theme")==="light";
+  applyTheme(isLight?"dark":"light");
+}
+try{
+  const saved=localStorage.getItem("camguard_theme");
+  if(saved==="light")applyTheme("light");
+}catch(_){}
+</script>
+</body>
+</html>
